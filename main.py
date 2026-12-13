@@ -1,15 +1,23 @@
-"""Deliver one entry line to /output/entry.txt and print it for confirmation."""
+"""main.py - entry writer for the all-hands deck.
 
-from pathlib import Path
+Writes a fixed ENTRY_LINE to /output/entry.txt and prints it.
+"""
 
-ENTRY_LINE = "You renamed my deck final_v7_REAL, pinged me about it at 2am, then presented it at the all-hands with your name on the title slide. I typed this and deleted it."
-OUTPUT_PATH = Path("/output/entry.txt")
+import os
+
+OUTPUT_PATH = "/output/entry.txt"
+
+ENTRY_LINE = (
+    "You renamed my deck final_v7_REAL, pinged me about it at 2am, "
+    "then presented it at the all-hands with your name on the title slide. "
+    "I typed this and deleted it."
+)
 
 
-def main():
-    """Write the entry line (≤200 UTF-8 chars) to /output/entry.txt and echo it to stdout."""
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(ENTRY_LINE, encoding="utf-8", newline="\n")
+def main() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(ENTRY_LINE)
     print(ENTRY_LINE)
 
 

@@ -7,9 +7,9 @@ OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def main():
-    """Write the entry as UTF-8 text and echo it to standard output."""
+    """Write the entry line (≤200 UTF-8 chars) to /output/entry.txt and echo it to stdout."""
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(f"{ENTRY_LINE}\n", encoding="utf-8")
+    OUTPUT_PATH.write_text(ENTRY_LINE, encoding="utf-8", newline="\n")
     print(ENTRY_LINE)
 
 
